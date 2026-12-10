@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The variables $x$ and $y$ are positive real numbers, including the case $x=y$. The integer expansion order $m\\ge 2$ tends to infinity with $x,y$ fixed.",
+      "id": "positive-real-pairs",
+      "lean_fragment": "  ∀ x y : ℝ, 0 < x → 0 < y →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G^\\star(x,y)=\\frac{\\Gamma(1+x)\\Gamma(1+y)}{\\Gamma(1+a)^2},",
+      "id": "shifted-gamma-ratio",
+      "lean_fragment": "noncomputable def gurlandGammaRatio (x y : ℝ) : ℝ :=\n  Real.Gamma (1 + x) * Real.Gamma (1 + y) /\n    Real.Gamma (1 + (x + y) / 2) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad \\zeta(s,b)=\\sum_{j=0}^{\\infty}\\frac{1}{(j+b)^s}.",
+      "id": "hurwitz-series",
+      "lean_fragment": "noncomputable def gurlandHurwitz (s : ℕ) (b : ℝ) : ℝ :=\n  ∑' j : ℕ, 1 / ((j : ℝ) + b) ^ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_m(x,y)=\\sum_{k=1}^{m-1}\\frac{d^{2k}}{k}\\,\\zeta(2k,1+a),",
+      "id": "finite-hurwitz-expansion",
+      "lean_fragment": "noncomputable def gurlandPartialExpansion (x y : ℝ) (m : ℕ) : ℝ :=\n  ∑ k ∈ Ico 1 m, ((x - y) / 2) ^ (2 * k) *\n    gurlandHurwitz (2 * k) (1 + (x + y) / 2) / (k : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad R_m(x,y)=\\log G^\\star(x,y)-S_m(x,y).",
+      "id": "logarithmic-remainder",
+      "lean_fragment": "noncomputable def gurlandRemainder (x y : ℝ) (m : ℕ) : ℝ :=\n  Real.log (gurlandGammaRatio x y) - gurlandPartialExpansion x y m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $R_m(x,y)$ tend to $0$ as $m\\to\\infty$ for every pair of positive real numbers $x,y$?",
+      "id": "pointwise-zero-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x y : ℝ, 0 < x → 0 < y →\n    Tendsto (gurlandRemainder x y) atTop (𝓝 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5895b27a6b6b533106d13cab9258c0efaf982a8d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses pointwise convergence of the exact logarithmic remainder from equation (4) to zero throughout the positive quadrant.",
+      "credit": "Halina Wiśniewska posed Open Problem 1 and proved the sufficient-condition case in arXiv:2512.07028v1. The fixed TrureTuring theorem GurlandLogRemainder.result supplies the full formal answer.",
+      "motivation": "Corollary 1 establishes convergence under the sufficient condition $Q(x,y)<1$. Open Problem 1 asks whether convergence holds for every fixed positive real pair.",
+      "statement": "For positive real numbers $x,y$, write $a=(x+y)/2$ and $d=(x-y)/2$. Let $G^\\star$ be the modified Gurland ratio and $\\zeta$ the Hurwitz zeta series in the real range $s>1$, $b>0$.\n\n$$\nG^\\star(x,y)=\\frac{\\Gamma(1+x)\\Gamma(1+y)}{\\Gamma(1+a)^2},\n\\qquad \\zeta(s,b)=\\sum_{j=0}^{\\infty}\\frac{1}{(j+b)^s}.\n$$\n\nFor integer $m\\ge 2$, define the partial sum and remainder in equation (4) by the following formulas.\n\n$$\nS_m(x,y)=\\sum_{k=1}^{m-1}\\frac{d^{2k}}{k}\\,\\zeta(2k,1+a),\n\\qquad R_m(x,y)=\\log G^\\star(x,y)-S_m(x,y).\n$$\n\nDoes $R_m(x,y)$ tend to $0$ as $m\\to\\infty$ for every pair of positive real numbers $x,y$?",
+      "title": "Convergence of the logarithmic remainder for the modified Gurland ratio (Wiśniewska, Open Problem 1)"
+    },
+    "zh": {
+      "contribution": "冻结命题把公式 (4) 唯一确定的对数余项写成在整个正象限上逐点趋于零的 Lean 命题。",
+      "credit": "Halina Wiśniewska 在 arXiv:2512.07028v1 提出开放问题 1，并证明充分条件下的收敛性。固定的 TrureTuring 声明 GurlandLogRemainder.result 给出全域形式化解答。",
+      "motivation": "推论 1 在充分条件 $Q(x,y)<1$ 下给出收敛性。开放问题 1 询问对每一对固定的正实数是否均有同样的收敛结论。",
+      "statement": "对正实数 $x,y$，记 $a=(x+y)/2$、$d=(x-y)/2$。设 $G^\\star$ 为修正 Gurland 比，$\\zeta$ 为实数范围 $s>1$、$b>0$ 上的 Hurwitz ζ 级数。\n\n$$\nG^\\star(x,y)=\\frac{\\Gamma(1+x)\\Gamma(1+y)}{\\Gamma(1+a)^2},\n\\qquad \\zeta(s,b)=\\sum_{j=0}^{\\infty}\\frac{1}{(j+b)^s}.\n$$\n\n对整数 $m\\ge 2$，由原文公式 (4) 定义截断和与余项。\n\n$$\nS_m(x,y)=\\sum_{k=1}^{m-1}\\frac{d^{2k}}{k}\\,\\zeta(2k,1+a),\n\\qquad R_m(x,y)=\\log G^\\star(x,y)-S_m(x,y).\n$$\n\n对任意正实数 $x,y$，当 $m\\to\\infty$ 时，是否总有 $R_m(x,y)\\to 0$？",
+      "title": "修正 Gurland 比的对数展开余项收敛性（Wiśniewska，开放问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042352-8235-gurland-logarithmic-remainder",
+  "review_scope": {
+    "boundary_cases": "The diagonal x=y is included and gives Gamma ratio one, zero truncation and zero remainder. Pairs with a zero input lie outside the paper's strict positivity hypotheses. The values at natural orders zero and one have no effect on the limit.",
+    "correspondence": {
+      "conclusion": "For every fixed positive real pair, the logarithmic remainder tends to zero. Lean expresses the affirmative proposition with Tendsto to the neighborhood filter of zero.",
+      "correspondence": "The README's a and d abbreviate the half-sum and signed half-difference in the Lean expressions. The original j series starts at zero, Finset.Ico 1 m sums k from 1 through m minus 1, and equation (4) identifies the paper's R_n^m with this difference.",
+      "definitions": "The frozen target uses the shifted Gamma quotient of equation (2), the Hurwitz series of equation (3), and the finite expansion of equation (4). The remainder is the natural logarithm of the quotient minus that finite expansion.",
+      "hypotheses": "Both real inputs are strictly positive. The limit fixes these inputs and sends the expansion order to infinity along the natural-number tail corresponding to the paper's integers m at least two.",
+      "reviewer": "site-review-prdVl9zTUh8IP8JWr0oynq6R6ifGxa6Yby6GKxlc3Ig",
+      "scope": "The statement covers the full positive quadrant pointwise. Corollary 1 records the sufficient-condition result, Open Problem 2 restates the full series identity with its conditional difference question, and Open Problem 3 concerns a separate parameter.",
+      "source_statement": "Section 2, Open Problem 1 on printed and PDF page 5 asks whether the remainder from Theorem 1, equation (4), tends to zero for every positive real pair."
+    },
+    "dependencies": "The mathematical correspondence depends on equations (2) through (4) and the standard real Gamma, natural logarithm, sums and filters from Mathlib. Corollary 1 provides prior partial credit. The complete proof citation is the pinned TrureTuring declaration.",
+    "domains": "The inputs and function values are real. Lean uses natural exponents in the Hurwitz helper because the only exponents needed here are the even integers 2k with k at least one. The shift 1+a exceeds one on the stated domain.",
+    "nonvacuity": "The positive domain includes the diagonal pair (1,1) and off-diagonal pairs such as (1,16). The latter gives Q=3/2, so the quantifier includes pairs beyond the sufficient condition in Corollary 1.",
+    "preparer": "site-publication-5895b27a6b6b533106d13cab9258c0efaf982a8d",
+    "reviewer": "site-review-prdVl9zTUh8IP8JWr0oynq6R6ifGxa6Yby6GKxlc3Ig",
+    "source_sha256": "0a25f3ef7bc464587f42d897bdbda11ec5da12465c9abaf2d468ab8afb451d26",
+    "target_digest": "0b5c31f03d4e42f18f39a6fd44a3515009c9c96c309e3d9c0b44861332e3820b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Halina Wiśniewska"
+    ],
+    "locator": "§2, Open Problem 1, printed and PDF p. 5. Equations (2)–(4) are on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Halina Wiśniewska posed Open Problem 1 in arXiv:2512.07028v1 and proved convergence under Q(x,y) < 1 in Corollary 1. TrureTuring proves convergence for every positive real pair in D5.S3.Analytic.SeriesInequalities.GurlandLogRemainder.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "5895b27a6b6b533106d13cab9258c0efaf982a8d",
+    "sha256": "0a25f3ef7bc464587f42d897bdbda11ec5da12465c9abaf2d468ab8afb451d26"
+  },
+  "source_digest": "0a25f3ef7bc464587f42d897bdbda11ec5da12465c9abaf2d468ab8afb451d26",
+  "sources": {
+    "README.md": {
+      "sha256": "0a25f3ef7bc464587f42d897bdbda11ec5da12465c9abaf2d468ab8afb451d26"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Finset\nopen scoped Topology BigOperators\n\nnoncomputable def gurlandHurwitz (s : ℕ) (b : ℝ) : ℝ :=\n  ∑' j : ℕ, 1 / ((j : ℝ) + b) ^ s\n\nnoncomputable def gurlandGammaRatio (x y : ℝ) : ℝ :=\n  Real.Gamma (1 + x) * Real.Gamma (1 + y) /\n    Real.Gamma (1 + (x + y) / 2) ^ 2\n\nnoncomputable def gurlandPartialExpansion (x y : ℝ) (m : ℕ) : ℝ :=\n  ∑ k ∈ Ico 1 m, ((x - y) / 2) ^ (2 * k) *\n    gurlandHurwitz (2 * k) (1 + (x + y) / 2) / (k : ℝ)\n\nnoncomputable def gurlandRemainder (x y : ℝ) (m : ℕ) : ℝ :=\n  Real.log (gurlandGammaRatio x y) - gurlandPartialExpansion x y m\n\ndef wishpool_target_prop : Prop :=\n  ∀ x y : ℝ, 0 < x → 0 < y →\n    Tendsto (gurlandRemainder x y) atTop (𝓝 0)\n",
+    "state": "preparing",
+    "target_digest": "0b5c31f03d4e42f18f39a6fd44a3515009c9c96c309e3d9c0b44861332e3820b"
+  },
+  "target_id": "proposition"
+}

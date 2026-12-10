@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive equal inputs satisfy both antecedents. The strict inequalities exclude pairs with a zero or negative input.",
+      "clause": "positive-real-pairs",
+      "conclusion": "For each admitted pair the asserted limit belongs to that pair's remainder, as required by the paper's question.",
+      "definitions": "The README introduces two positive real variables and fixes the chosen pair before varying the expansion order.",
+      "dependencies": "The binder and its hypotheses use only the ordered real numbers. The tail of the expansion order is handled by atTop.",
+      "hypotheses": "The only conditions on the pair in Theorem 1 and Open Problem 1 are x>0 and y>0. Corollary 1 adds its own sufficient condition.",
+      "nonvacuity": "The pair (1,16) satisfies both hypotheses and has Q=3/2, exhibiting a pair outside the sufficient-condition case.",
+      "quantifiers": "Lean quantifies universally over both real variables, then assumes strict positivity separately for each variable.",
+      "scope_and_credit": "Wiśniewska's Open Problem 1 on page 5 supplies the full pair domain. Corollary 1 on page 4 supplies partial prior credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If x=y, the two numerator factors and the squared denominator use the same positive Gamma argument, yielding one.",
+      "clause": "shifted-gamma-ratio",
+      "conclusion": "The Lean definition supplies precisely the real argument of the natural logarithm in equation (4).",
+      "definitions": "The numerator is Gamma(1+x) times Gamma(1+y). The denominator is the square of Gamma(1+(x+y)/2).",
+      "dependencies": "The quotient uses Mathlib's Real.Gamma and ordinary real multiplication, division and natural exponentiation.",
+      "hypotheses": "The pair is positive, so the three shifted Gamma arguments are positive and the denominator and quotient are positive.",
+      "nonvacuity": "For example, x=1 and y=2 give the well-defined quotient Gamma(2) times Gamma(3) divided by Gamma(5/2) squared.",
+      "quantifiers": "The quotient is evaluated at each universally quantified pair x,y and remains constant as the expansion order varies.",
+      "scope_and_credit": "The shifted form is Wiśniewska's equation (2) on page 3. The classical ratio in equation (1) has unshifted Gamma arguments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The j=0 summand is included, and the smallest coefficient order k=1 gives s=2 in the convergent domain.",
+      "clause": "hurwitz-series",
+      "conclusion": "The real tsum gives the coefficient's Hurwitz factor at exactly the order and shift used in equation (4).",
+      "definitions": "The README writes the real Hurwitz series as a sum of reciprocals of (j+b) to the power s. Lean uses that same summand for natural s.",
+      "dependencies": "The series is absolutely convergent by comparison with a p-series on these inputs. Lean uses natural powers and a real tsum.",
+      "hypotheses": "Every call has s=2k at least two and b=1+(x+y)/2 greater than one, inside the stated real convergence domain.",
+      "nonvacuity": "The first coefficient uses the well-defined series with s=2 and b=1+a for every positive pair.",
+      "quantifiers": "The helper sums over all natural j starting at zero. In the target it is called for each k in the finite truncation.",
+      "scope_and_credit": "Equation (3) on page 3 gives the general series. Equation (4) specializes it to precisely these even natural exponents and positive shifts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=2 the sum contains k=1 alone. The sums at m=0 and m=1 are empty, and the limit uses the eventual tail m≥2.",
+      "clause": "finite-hurwitz-expansion",
+      "conclusion": "Lean's Finset.Ico 1 m and the manuscript sum have the same terms. In real arithmetic multiplying by zeta before dividing by k gives the stated coefficient.",
+      "definitions": "The summand is the signed half-difference to the even power 2k, multiplied by the Hurwitz factor at 2k and 1+a and divided by k.",
+      "dependencies": "This sum depends on the shifted Hurwitz series of equation (3) and the finite summation convention of Finset.Ico.",
+      "hypotheses": "The arguments x,y are fixed and positive. The finite index obeys 1 ≤ k < m, so the real divisor associated with k is positive.",
+      "nonvacuity": "With x=1, y=2 and m=2, the k=1 term has nonzero squared half-difference and a positive Hurwitz factor.",
+      "quantifiers": "At each integer expansion order m at least two, the finite index k runs through all integers from one through m minus one.",
+      "scope_and_credit": "Wiśniewska's Theorem 1, equation (4), on page 3 and Corollary 1 on page 4 supply the identical finite coefficient sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For x=y the ratio is one and every term of the finite expansion vanishes, so the difference is zero.",
+      "clause": "logarithmic-remainder",
+      "conclusion": "Lean computes log minus the partial expansion with the subtraction in the same direction as in the frozen README.",
+      "definitions": "Rearranging equation (4) gives R equal to the natural logarithm of the modified quotient minus the finite partial expansion.",
+      "dependencies": "Equation (4) uniquely determines the difference. The n used in the paper's proof is summed out in the series on page 7.",
+      "hypotheses": "For positive x,y the ratio is positive and all terms of the finite expansion are defined on the entire order tail.",
+      "nonvacuity": "For x=1, y=2 and every m at least two both the logarithm and the finite sum are defined as ordinary real numbers.",
+      "quantifiers": "The remainder is a real value for each fixed positive pair and each expansion order in the paper's integer tail.",
+      "scope_and_credit": "The object under review is Wiśniewska's logarithmic remainder. The separate remainder bound in Theorem 1 describes a property of that object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal is admitted and yields a constant zero remainder. Orders zero and one are absent from every sufficiently far tail.",
+      "clause": "pointwise-zero-limit",
+      "conclusion": "The paper asks whether the remainder tends to zero. Tendsto to 𝓝 0 states the affirmative direction as a real limit.",
+      "definitions": "The source's limit through integers m≥2 equals the atTop limit on natural numbers, since both are determined by that same tail.",
+      "dependencies": "The limit depends on the function defined by the exact difference in equation (4), the filter atTop and the real neighborhood filter at zero.",
+      "hypotheses": "The target uses only the two strict positivity hypotheses. The sufficient condition Q<1 belongs to Corollary 1.",
+      "nonvacuity": "Positive pairs exist both within and outside Q<1, so the scope of the convergence obligation extends beyond Corollary 1.",
+      "quantifiers": "The universal quantifiers bind x and y outside Tendsto, which varies only the natural order m for each fixed pair.",
+      "scope_and_credit": "Wiśniewska poses the universal limit on page 5. The fixed TrureTuring result supplies that direction. Open Problem 3 has a separate objective.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7fa4f357224072a95ad83771e6332e0446e50f4621bae95e309ec91a40c6e259",
+  "repository": "lean4human/L4H-20261210-042352-8235-gurland-logarithmic-remainder",
+  "reviewer_operation": "site-review-prdVl9zTUh8IP8JWr0oynq6R6ifGxa6Yby6GKxlc3Ig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the fixed arXiv:2512.07028v1 text, equations (2)–(4) on page 3, Corollary 1 on page 4, and Open Problem 1 on page 5 against the frozen README and Target.lean. The six clauses account for the positive real pairs, shifted Gamma quotient, Hurwitz coefficients, finite sum, exact logarithmic remainder and pointwise limit through the source's integer tail. The remainder bound and the sufficient condition are results in the paper. The separate parameter questions are in Open Problem 3.",
+  "source_digest": "0a25f3ef7bc464587f42d897bdbda11ec5da12465c9abaf2d468ab8afb451d26",
+  "target_id": "proposition"
+}

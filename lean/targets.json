@@ -24,6 +24,30 @@
           "value": "本题询问修正 Gurland 比的对数能否在整个正象限内由原文的 Hurwitz ζ 级数展开给出。"
         }
       },
+      "review": {
+        "boundary_cases": "The diagonal x=y is included and gives Gamma ratio one, zero truncation and zero remainder. Pairs with a zero input lie outside the paper's strict positivity hypotheses. The values at natural orders zero and one have no effect on the limit.",
+        "correspondence": {
+          "conclusion": "For every fixed positive real pair, the logarithmic remainder tends to zero. Lean expresses the affirmative proposition with Tendsto to the neighborhood filter of zero.",
+          "correspondence": "The README's a and d abbreviate the half-sum and signed half-difference in the Lean expressions. The original j series starts at zero, Finset.Ico 1 m sums k from 1 through m minus 1, and equation (4) identifies the paper's R_n^m with this difference.",
+          "definitions": "The frozen target uses the shifted Gamma quotient of equation (2), the Hurwitz series of equation (3), and the finite expansion of equation (4). The remainder is the natural logarithm of the quotient minus that finite expansion.",
+          "hypotheses": "Both real inputs are strictly positive. The limit fixes these inputs and sends the expansion order to infinity along the natural-number tail corresponding to the paper's integers m at least two.",
+          "reviewer": "site-review-prdVl9zTUh8IP8JWr0oynq6R6ifGxa6Yby6GKxlc3Ig",
+          "scope": "The statement covers the full positive quadrant pointwise. Corollary 1 records the sufficient-condition result, Open Problem 2 restates the full series identity with its conditional difference question, and Open Problem 3 concerns a separate parameter.",
+          "source_statement": "Section 2, Open Problem 1 on printed and PDF page 5 asks whether the remainder from Theorem 1, equation (4), tends to zero for every positive real pair."
+        },
+        "dependencies": "The mathematical correspondence depends on equations (2) through (4) and the standard real Gamma, natural logarithm, sums and filters from Mathlib. Corollary 1 provides prior partial credit. The complete proof citation is the pinned TrureTuring declaration.",
+        "domains": "The inputs and function values are real. Lean uses natural exponents in the Hurwitz helper because the only exponents needed here are the even integers 2k with k at least one. The shift 1+a exceeds one on the stated domain.",
+        "evidence": {
+          "audit_sha256": "a45c06db9854b4dae0442ec6c9a2bad32ea52221e4f694b27176c05c03f6021c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7fa4f357224072a95ad83771e6332e0446e50f4621bae95e309ec91a40c6e259"
+        },
+        "nonvacuity": "The positive domain includes the diagonal pair (1,1) and off-diagonal pairs such as (1,16). The latter gives Q=3/2, so the quantifier includes pairs beyond the sufficient condition in Corollary 1.",
+        "preparer": "site-publication-5895b27a6b6b533106d13cab9258c0efaf982a8d",
+        "reviewer": "site-review-prdVl9zTUh8IP8JWr0oynq6R6ifGxa6Yby6GKxlc3Ig",
+        "source_sha256": "0a25f3ef7bc464587f42d897bdbda11ec5da12465c9abaf2d468ab8afb451d26",
+        "target_digest": "0b5c31f03d4e42f18f39a6fd44a3515009c9c96c309e3d9c0b44861332e3820b"
+      },
       "source": {
         "authors": [
           "Halina Wiśniewska"
@@ -34,7 +58,7 @@
         "revision": "5895b27a6b6b533106d13cab9258c0efaf982a8d",
         "sha256": "0a25f3ef7bc464587f42d897bdbda11ec5da12465c9abaf2d468ab8afb451d26"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b5c31f03d4e42f18f39a6fd44a3515009c9c96c309e3d9c0b44861332e3820b"
     }
   }

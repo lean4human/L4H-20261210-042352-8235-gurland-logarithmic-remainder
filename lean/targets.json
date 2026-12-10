@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042352-8235-gurland-logarithmic-remainder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive real numbers $x,y$, write $a=(x+y)/2$ and $d=(x-y)/2$. Let $G^\\star$ be the modified Gurland ratio and $\\zeta$ the Hurwitz zeta series in the real range $s>1$, $b>0$.\n\n$$\nG^\\star(x,y)=\\frac{\\Gamma(1+x)\\Gamma(1+y)}{\\Gamma(1+a)^2},\n\\qquad \\zeta(s,b)=\\sum_{j=0}^{\\infty}\\frac{1}{(j+b)^s}.\n$$\n\nFor integer $m\\ge 2$, define the partial sum and remainder in equation (4) by the following formulas.\n\n$$\nS_m(x,y)=\\sum_{k=1}^{m-1}\\frac{d^{2k}}{k}\\,\\zeta(2k,1+a),\n\\qquad R_m(x,y)=\\log G^\\star(x,y)-S_m(x,y).\n$$\n\nDoes $R_m(x,y)$ tend to $0$ as $m\\to\\infty$ for every pair of positive real numbers $x,y$?",
+          "title": "Convergence of the logarithmic remainder for the modified Gurland ratio (Wiśniewska, Open Problem 1)",
+          "value": "The question asks whether the Hurwitz zeta expansion of the logarithm converges to the modified Gurland ratio’s logarithm throughout the positive quadrant."
+        },
+        "zh": {
+          "statement": "对正实数 $x,y$，记 $a=(x+y)/2$、$d=(x-y)/2$。设 $G^\\star$ 为修正 Gurland 比，$\\zeta$ 为实数范围 $s>1$、$b>0$ 上的 Hurwitz ζ 级数。\n\n$$\nG^\\star(x,y)=\\frac{\\Gamma(1+x)\\Gamma(1+y)}{\\Gamma(1+a)^2},\n\\qquad \\zeta(s,b)=\\sum_{j=0}^{\\infty}\\frac{1}{(j+b)^s}.\n$$\n\n对整数 $m\\ge 2$，由原文公式 (4) 定义截断和与余项。\n\n$$\nS_m(x,y)=\\sum_{k=1}^{m-1}\\frac{d^{2k}}{k}\\,\\zeta(2k,1+a),\n\\qquad R_m(x,y)=\\log G^\\star(x,y)-S_m(x,y).\n$$\n\n对任意正实数 $x,y$，当 $m\\to\\infty$ 时，是否总有 $R_m(x,y)\\to 0$？",
+          "title": "修正 Gurland 比的对数展开余项收敛性（Wiśniewska，开放问题 1）",
+          "value": "本题询问修正 Gurland 比的对数能否在整个正象限内由原文的 Hurwitz ζ 级数展开给出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Halina Wiśniewska"
+        ],
+        "locator": "§2, Open Problem 1, printed and PDF p. 5. Equations (2)–(4) are on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Halina Wiśniewska posed Open Problem 1 in arXiv:2512.07028v1 and proved convergence under Q(x,y) < 1 in Corollary 1. TrureTuring proves convergence for every positive real pair in D5.S3.Analytic.SeriesInequalities.GurlandLogRemainder.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "5895b27a6b6b533106d13cab9258c0efaf982a8d",
+        "sha256": "0a25f3ef7bc464587f42d897bdbda11ec5da12465c9abaf2d468ab8afb451d26"
+      },
+      "state": "preparing",
+      "target_digest": "0b5c31f03d4e42f18f39a6fd44a3515009c9c96c309e3d9c0b44861332e3820b"
+    }
+  }
 }
